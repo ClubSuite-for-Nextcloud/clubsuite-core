@@ -21,10 +21,10 @@ class Member extends Entity implements JsonSerializable {
     // All properties must match database columns (camelCase version of snake_case)
     protected ?string $userId = null;
     protected ?string $mitgliedsnummer = null;
-    protected ?DateTime $eintrittsdatum = null;
+    protected ?\DateTimeInterface $eintrittsdatum = null;
     protected ?string $status = 'active';
-    protected ?DateTime $createdAt = null;
-    protected ?DateTime $updatedAt = null;
+    protected ?\DateTimeInterface $createdAt = null;
+    protected ?\DateTimeInterface $updatedAt = null;
     protected ?string $firstname = null;
     protected ?string $lastname = null;
     protected ?string $email = null;
@@ -35,7 +35,7 @@ class Member extends Entity implements JsonSerializable {
     protected ?string $street = null;
     protected ?string $nextcloudUserId = null;
     protected ?string $iban = null;
-    protected ?DateTime $joinedAt = null;
+    protected ?\DateTimeInterface $joinedAt = null;
 
     public function __construct() {
         $this->addType('userId', 'string');
@@ -77,11 +77,11 @@ class Member extends Entity implements JsonSerializable {
         $this->markFieldUpdated('mitgliedsnummer');
     }
 
-    public function getEintrittsdatum(): ?DateTime {
+    public function getEintrittsdatum(): ?\DateTimeInterface {
         return $this->eintrittsdatum;
     }
 
-    public function setEintrittsdatum(?DateTime $eintrittsdatum): void {
+    public function setEintrittsdatum(?\DateTimeInterface $eintrittsdatum): void {
         $this->eintrittsdatum = $eintrittsdatum;
         $this->markFieldUpdated('eintrittsdatum');
     }
@@ -95,20 +95,20 @@ class Member extends Entity implements JsonSerializable {
         $this->markFieldUpdated('status');
     }
 
-    public function getCreatedAt(): ?DateTime {
+    public function getCreatedAt(): ?\DateTimeInterface {
         return $this->createdAt;
     }
 
-    public function setCreatedAt(?DateTime $createdAt): void {
+    public function setCreatedAt(?\DateTimeInterface $createdAt): void {
         $this->createdAt = $createdAt;
         $this->markFieldUpdated('createdAt');
     }
 
-    public function getUpdatedAt(): ?DateTime {
+    public function getUpdatedAt(): ?\DateTimeInterface {
         return $this->updatedAt;
     }
 
-    public function setUpdatedAt(?DateTime $updatedAt): void {
+    public function setUpdatedAt(?\DateTimeInterface $updatedAt): void {
         $this->updatedAt = $updatedAt;
         $this->markFieldUpdated('updatedAt');
     }
@@ -203,11 +203,11 @@ class Member extends Entity implements JsonSerializable {
         $this->markFieldUpdated('iban');
     }
 
-    public function getJoinedAt(): ?DateTime {
+    public function getJoinedAt(): ?\DateTimeInterface {
         return $this->joinedAt;
     }
 
-    public function setJoinedAt(?DateTime $joinedAt): void {
+    public function setJoinedAt(?\DateTimeInterface $joinedAt): void {
         $this->joinedAt = $joinedAt;
         $this->markFieldUpdated('joinedAt');
     }
